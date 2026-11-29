@@ -1,0 +1,21 @@
+[Unit]
+Description=Delete leaked Send upload files
+
+[Container]
+ContainerName=send-cleanup
+Image=docker.io/library/alpine:latest
+Volume=%h/send/uploads:/uploads:z
+UserNS=keep-id:uid=1000,gid=1000
+User=1000:1000
+# Uploads are named <days>-<id>, where <days> is the expiry rounded down
+# (minimum 1). Delete each file once it is older than <days>+1 days, so any
+# expiry setting is respected. Files without that prefix are left alone.
+Exec=sh -c 'for f in /uploads/*; do \
+  [ -f "$$f" ] || continue; d=$${f##*/}; d=$${d%%%%-*}; \
+  case "$$d" in ""|*[!0-9]*) continue;; esac; \
+  find "$$f" -mmin +$$(( (d + 1) * 1440 + 50 )) -print -delete; \
+done'
+
+[Service]
+Type=oneshot
+# No [Install] section: started by send-cleanup.timer
