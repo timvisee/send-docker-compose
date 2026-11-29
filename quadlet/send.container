@@ -10,7 +10,7 @@ Image=registry.gitlab.com/timvisee/send:latest
 AutoUpdate=registry
 Network=send.network
 # No published port: Caddy reaches Send over the "send" network
-Volume=%h/send/uploads:/uploads:Z
+Volume=%h/send/uploads:/uploads:z
 # Rootless: map the host user to the image's "app" user (1000) so the uploads
 # directory is writable
 UserNS=keep-id:uid=1000,gid=1000

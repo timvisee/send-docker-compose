@@ -62,9 +62,13 @@ The domain must point to this host, with ports 80/443 reachable.
   arrays are comma-separated.
 - **Uploads**: stored in `~/send/uploads`. `UserNS=keep-id:uid=1000,gid=1000` maps
   your user to the image's `app` user, otherwise the directory isn't writable.
-- **Cleanup**: hourly, deletes uploads older than 7 days. Adjust `Exec=` in
-  `send-cleanup.container` or `OnCalendar=` in `send-cleanup.timer`. Quadlet has
-  no timer type, so the timer is a plain systemd unit.
+- **Uploads** are mounted with `:z` (shared SELinux label) because both `send`
+  and `send-cleanup` use the directory.
+- **Cleanup**: hourly, deletes uploads Send failed to remove, based on each
+  file's own expiry (its `<days>-` name prefix), so custom expiry settings are
+  respected. Change `OnCalendar=` in `send-cleanup.timer` to adjust. Not needed
+  with S3 storage: skip enabling the timer. Quadlet has no timer type, so the
+  timer is a plain systemd unit.
 
 ## Operations
 
