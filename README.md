@@ -26,7 +26,7 @@ See [docker-compose.yaml](./docker-compose.yaml).
 4. Run `docker-compose up` to start the containers (add `-d` to start it in the background)
 5. Wait 30sec for it to start, then visit your domain verify the UI is up and running, e.g. `https://send.example.com`
 
-<img src="https://i.imgur.com/eyvrWAP.png" alt="Screenshot of succesfully running Send UI" width="450px"/>
+<img src="https://i.imgur.com/eyvrWAP.png" alt="Screenshot of successfully running Send UI" width="450px"/>
 
 *Note: the server will autostart on boot (to disable, change all the `restart: always` lines to `restart: on-failure`)*
 
